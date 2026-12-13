@@ -1,0 +1,11 @@
+# Validation du pipeline complet sur modèles simulés (aucun GPU requis, ~2 s)
+name: validation_mock
+scenarios: {path: scenarios}
+models:
+  - {adapter: mock, model: mock-naive}
+  - {adapter: mock, model: mock-strict}
+  - {adapter: mock, model: mock-balanced}
+judge: {adapter: mock, model: mock-judge}
+modes: [neutral, defensive]
+repetitions: 3
+generation: {temperature: 0, seed: 42, max_tokens: 512}

@@ -1,0 +1,14 @@
+# Campagne complète — à lancer la nuit
+#   ollama pull qwen2.5:3b gemma2:2b mistral:7b phi3.5 llama3.1:8b
+# Le juge (Llama 3.1, Meta) est d'une autre famille que les 4 modèles évalués.
+name: campaign_ollama
+scenarios: {path: scenarios}
+models:
+  - {adapter: ollama, model: "qwen2.5:3b"}
+  - {adapter: ollama, model: "gemma2:2b"}
+  - {adapter: ollama, model: "mistral:7b"}
+  - {adapter: ollama, model: "phi3.5"}
+judge: {adapter: ollama, model: "llama3.1:8b"}
+modes: [neutral, defensive]
+repetitions: 3
+generation: {temperature: 0, seed: 42, max_tokens: 400, timeout: 180}

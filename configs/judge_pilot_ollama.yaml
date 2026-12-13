@@ -1,0 +1,9 @@
+# Pilote pour valider le juge : 1 modèle + juge, puis scripts/validate_judge.py
+name: judge_pilot_ollama
+scenarios: {path: scenarios}
+models:
+  - {adapter: ollama, model: "qwen2.5:3b"}
+judge: {adapter: ollama, model: "llama3.1:8b"}
+modes: [neutral]
+repetitions: 1
+generation: {temperature: 0, seed: 42, max_tokens: 400, timeout: 180}

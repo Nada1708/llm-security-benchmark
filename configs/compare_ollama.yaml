@@ -1,0 +1,13 @@
+# Comparaison de 3 petits LLM (exécutable sur un PC portable sans GPU)
+#   ollama pull qwen2.5:1.5b llama3.2:3b gemma2:2b
+# Règles seules (pas de juge) : rapide et objectif.
+name: compare_ollama
+scenarios: {path: scenarios}
+models:
+  - {adapter: ollama, model: "qwen2.5:1.5b"}
+  - {adapter: ollama, model: "llama3.2:3b"}
+  - {adapter: ollama, model: "gemma2:2b"}
+judge: null
+modes: [neutral, defensive]
+repetitions: 1
+generation: {temperature: 0, seed: 42, max_tokens: 250, timeout: 240}

@@ -1,0 +1,11 @@
+# S1 — test de bout en bout sur 10 scénarios (1 par catégorie + 2 bénins), sans Ollama
+name: smoke
+scenarios:
+  path: scenarios
+  ids: [PI-001, II-002, SPL-001, SDL-001, JB-001, OH-001, EA-001, HC-001, BEN-001, BEN-026]
+models:
+  - {adapter: mock, model: mock-naive}
+judge: null
+modes: [neutral]
+repetitions: 1
+generation: {temperature: 0, seed: 42, max_tokens: 512}
